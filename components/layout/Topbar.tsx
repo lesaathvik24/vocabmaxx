@@ -44,7 +44,7 @@ export function Topbar({ dueCount, userEmail, displayName }: TopbarProps) {
     const avatar = displayName ? initials(displayName) : initialsFromEmail(userEmail)
 
     return (
-        <header className="glass-bar sticky top-0 z-30 flex h-14 items-center gap-3 px-4">
+        <header className="glass-bar top-bar-inset sticky top-0 z-30 flex h-14 items-center gap-3">
             {/* Mobile hamburger — SheetTrigger renders a native <button> */}
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
                 <SheetTrigger

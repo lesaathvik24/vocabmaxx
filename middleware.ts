@@ -7,6 +7,10 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
     matcher: [
-        '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+        // sw.js and the manifest are public, unauthenticated files that the
+        // browser re-validates on its own schedule. Running them through the
+        // session refresh would spend a Supabase getUser() round-trip per
+        // check for a response that never varies by user.
+        '/((?!_next/static|_next/image|favicon.ico|sw\\.js|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
     ],
 }

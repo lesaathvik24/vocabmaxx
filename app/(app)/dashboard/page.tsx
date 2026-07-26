@@ -6,6 +6,7 @@ import { DueBanner } from '@/components/dashboard/DueBanner'
 import { StatTiles } from '@/components/dashboard/StatTiles'
 import { WeekProgress } from '@/components/dashboard/WeekProgress'
 import { RecentCaptures, type CapturedWord } from '@/components/dashboard/RecentCaptures'
+import { InstallPrompt } from '@/components/pwa/InstallPrompt'
 
 export const metadata = { title: 'Dashboard' }
 
@@ -46,6 +47,7 @@ export default async function DashboardPage() {
                         {heading}
                     </h1>
                 </div>
+                <InstallPrompt />
                 <FirstRunHero displayName={prefs.displayName} />
             </div>
         )
@@ -71,6 +73,10 @@ export default async function DashboardPage() {
                     {heading}
                 </h1>
             </div>
+
+            {/* Add-to-Home-Screen coaching — self-hides off iOS Safari and
+                once the app is already installed. */}
+            <InstallPrompt />
 
             {/* Due banner */}
             <DueBanner due={stats.due} estMinutes={Math.ceil(stats.due * 0.8)} />

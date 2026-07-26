@@ -21,7 +21,13 @@ export default tseslint.config(
         // Service worker: plain JS running in the worker global scope, not the app bundle.
         files: ['public/sw.js'],
         languageOptions: {
-            globals: { self: 'readonly' },
+            globals: {
+                self: 'readonly',
+                caches: 'readonly',
+                fetch: 'readonly',
+                Response: 'readonly',
+                URL: 'readonly',
+            },
         },
     },
     {

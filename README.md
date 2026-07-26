@@ -114,12 +114,25 @@ git clone https://github.com/lesaathvik24/vocabmaxx.git
 cd vocabmaxx
 pnpm install
 cp .env.example .env.local            # fill in Supabase + DeepSeek keys
-# apply every drizzle/*.sql in numeric order (0000 → 0005) via the Supabase SQL Editor
+# apply every drizzle/*.sql in numeric order (0000 → 0007) via the Supabase SQL Editor
 pnpm dev                              # http://localhost:3000
 ```
 
 Full setup walkthrough: [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
 Production ops: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+Deploying + installing on iPhone: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+---
+
+## Install it on your phone
+
+VocabMaxx is an installable PWA — Safari → **Share** → **Add to Home Screen**
+gives it a real icon, a full screen with no browser chrome, and review reminders
+as native iOS notifications. No App Store, no Apple Developer account, no Mac.
+
+Notifications require launching from the home-screen icon: iOS only delivers web
+push to installed apps. Full walkthrough and the honest limits (no Share Sheet
+target, no widgets, offline is shell-only) are in [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ---
 

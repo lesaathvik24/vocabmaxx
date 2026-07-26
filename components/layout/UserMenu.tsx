@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { LogOut, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/auth/client'
+import { clearServiceWorkerCaches } from '@/lib/pwa/client'
 
 interface UserMenuProps {
     email: string
@@ -33,6 +34,8 @@ export function UserMenu({ email, displayName }: UserMenuProps) {
         setSigningOut(true)
         const supabase = createClient()
         await supabase.auth.signOut()
+        // Drop cached build output so the next account on this device starts clean.
+        await clearServiceWorkerCaches()
         router.push('/auth/sign-in')
         router.refresh()
     }

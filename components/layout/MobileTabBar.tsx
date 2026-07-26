@@ -46,7 +46,11 @@ export function MobileTabBar() {
     return (
         <nav
             aria-label="Primary"
-            className="glass-bar fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center px-3 pb-2 md:hidden"
+            // tab-bar-inset carries the px-3/pb-2 padding itself so it can add
+            // the iPhone home-indicator clearance on top of it.
+            // min-h rather than h: with border-box sizing a fixed height would
+            // let the safe-area padding eat the tabs instead of growing the bar.
+            className="glass-bar tab-bar-inset fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center md:hidden"
         >
             {LEFT.map((item) => (
                 <Tab key={item.label} item={item} active={pathname.startsWith(item.href)} />

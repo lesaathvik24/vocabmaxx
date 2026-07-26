@@ -1,6 +1,15 @@
 'use client'
 
-export type PushStatus = 'unsupported' | 'unconfigured' | 'blocked' | 'subscribed' | 'unsubscribed'
+import { isIOS, isStandalone } from '@/lib/pwa/client'
+
+export type PushStatus =
+    | 'unsupported'
+    /** iOS, but running in a browser tab — push needs the home-screen app. */
+    | 'needs-install'
+    | 'unconfigured'
+    | 'blocked'
+    | 'subscribed'
+    | 'unsubscribed'
 
 export function isPushSupported(): boolean {
     return (
@@ -23,7 +32,10 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
 }
 
 export async function getPushStatus(): Promise<PushStatus> {
-    if (!isPushSupported()) return 'unsupported'
+    // iOS exposes no Notification/PushManager at all in a Safari tab — Apple
+    // gates Web Push behind installation. Reporting a flat 'unsupported' there
+    // would tell the user to give up when they are one share-sheet away.
+    if (!isPushSupported()) return isIOS() && !isStandalone() ? 'needs-install' : 'unsupported'
     if (!vapidPublicKey()) return 'unconfigured'
     if (Notification.permission === 'denied') return 'blocked'
 

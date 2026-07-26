@@ -2,6 +2,8 @@ import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 import { MobileTabBar } from './MobileTabBar'
 import { QuickCaptureProvider } from '@/components/capture/QuickCaptureProvider'
+import { ServiceWorkerRegistrar } from '@/components/pwa/ServiceWorkerRegistrar'
+import { OfflineBanner } from '@/components/pwa/OfflineBanner'
 
 interface AppShellProps {
     children: React.ReactNode
@@ -13,7 +15,8 @@ interface AppShellProps {
 export function AppShell({ children, dueCount = 0, userEmail, displayName }: AppShellProps) {
     return (
         <QuickCaptureProvider>
-            <div className="flex h-screen overflow-hidden bg-background">
+            <ServiceWorkerRegistrar />
+            <div className="flex h-screen-safe overflow-hidden bg-background">
                 {/* Desktop sidebar */}
                 <div className="hidden md:flex flex-shrink-0">
                     <Sidebar dueCount={dueCount} userEmail={userEmail} displayName={displayName} />
@@ -21,9 +24,13 @@ export function AppShell({ children, dueCount = 0, userEmail, displayName }: App
 
                 {/* Main column */}
                 <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+                    {/* Outside <main> so it stays put while content scrolls. */}
+                    <OfflineBanner />
                     <Topbar dueCount={dueCount} userEmail={userEmail} displayName={displayName} />
                     <main className="flex-1 overflow-y-auto">
-                        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8 pb-24 md:pb-8">
+                        {/* content-inset replaces pb-24/md:pb-8 so the last card
+                            clears both the tab bar and the home indicator. */}
+                        <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-8 content-inset">
                             {children}
                         </div>
                     </main>

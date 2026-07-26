@@ -170,6 +170,8 @@ function BrowserNotificationsRow() {
     const description = {
         loading: 'Checking this device…',
         unsupported: 'This browser does not support push notifications.',
+        'needs-install':
+            'Add VocabMaxx to your Home Screen first — iOS only delivers notifications to installed apps.',
         unconfigured: 'Not available on this deployment.',
         blocked: 'Blocked — allow notifications for this site in your browser settings.',
         subscribed: 'This device gets a reminder when words are due.',
@@ -194,7 +196,14 @@ function BrowserNotificationsRow() {
                 <Button
                     variant="accent"
                     onClick={enable}
-                    disabled={busy || status === 'loading' || status === 'unsupported' || status === 'unconfigured' || status === 'blocked'}
+                    disabled={
+                        busy ||
+                        status === 'loading' ||
+                        status === 'unsupported' ||
+                        status === 'needs-install' ||
+                        status === 'unconfigured' ||
+                        status === 'blocked'
+                    }
                 >
                     {busy && <Loader2 size={15} className="animate-spin" aria-hidden="true" />}
                     Enable

@@ -232,3 +232,59 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ─── Installed-app (standalone) support ───
+   With viewport-fit=cover the page paints edge to edge, so anything pinned to a
+   screen edge has to keep clear of the notch and the home indicator itself. */
+
+/* Full viewport height that survives iOS Safari's collapsing toolbars. `dvh`
+   tracks the visible viewport; the vh line is the fallback for old engines. */
+.h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+.min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* These deliberately set padding rather than composing with Tailwind's `p-*`:
+   both target the same property, and plain CSS here wins on source order, so a
+   `pb-2 pb-safe` pair would silently drop the 2. Each class therefore carries
+   its own base value and the element omits the Tailwind padding utility. */
+
+/* Bottom tab bar: base padding plus clearance for the home indicator, and
+   landscape notch clearance on the sides. Insets are 0 on non-notched devices
+   and in the browser, so this is a no-op outside the installed app. */
+.tab-bar-inset {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(0.75rem + env(safe-area-inset-left, 0px));
+  padding-right: calc(0.75rem + env(safe-area-inset-right, 0px));
+}
+
+/* Top bar: only the horizontal insets bite here — `statusBarStyle: default`
+   keeps the status bar out of the web view, so the top inset stays 0. */
+.top-bar-inset {
+  padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+  padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+}
+
+/* Scrolling content has to clear the fixed tab bar *and* the home indicator,
+   otherwise the last card sits permanently under the tabs. */
+.content-inset {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  /* No tab bar at this width — the sidebar takes over. */
+  .content-inset {
+    padding-bottom: 2rem;
+  }
+}
+
+/* iOS rubber-band scrolling makes the whole app feel like it's on a sheet of
+   paper; inside a standalone shell that reads as a bug rather than a browser. */
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
