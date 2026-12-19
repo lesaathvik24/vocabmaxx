@@ -86,7 +86,7 @@ Base 4px scale. Common: card padding 16–20, screen gutters 26–28 (web) / 18 
 ### 1. Marketing Landing (web + mobile)
 - **Purpose:** First impression / conversion.
 - **Layout (web):** Glass nav (logo + "VocabMaxx" + Features/How it works/Pricing links, right-aligned "Sign in" + primary "Get started"). Centered hero with radial glow behind. Product screenshot card (macOS traffic-light chrome) overlapping below hero. White "How it works" 3-column feature strip. Dark (`#0e1220`) footer.
-- **Hero copy:** eyebrow pill "Now with AI-generated example sentences"; H1 "Every word you meet, remembered for good."; sub "Capture a word in one tap. VocabMaxx writes the definition, builds the flashcard, and schedules it so it sticks — using spaced repetition that adapts to you."; primary CTA "Start learning free →", secondary "▶ Watch demo"; trust line "Free forever · No card required · 12,000+ learners".
+- **Hero copy:** eyebrow pill "Now with AI-generated example sentences"; H1 "Every word you meet, remembered for good."; sub "Capture a word in one tap. VocabMaxx writes the definition, builds the flashcard, and schedules it so it sticks — using spaced repetition that adapts to you."; primary CTA "Start learning free →", secondary "▶ Watch demo"; trust line "Free forever · No card required" (no user-count claim until there is a real number).
 - **Feature strip:** heading "Three steps. Zero busywork." → cards **1 · Capture / 2 · Review / 3 · Master**, each with a 44px `primary-wash` icon tile and one-line body (see file for exact copy).
 - **Mobile:** same hero stacked, 33px H1, single full-width CTA, condensed product card.
 

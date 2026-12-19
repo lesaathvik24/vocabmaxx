@@ -101,7 +101,7 @@ export default function MarketingPage() {
                             Watch demo
                         </Link>
                     </div>
-                    <p className="num mt-4 text-[13px] text-faint">Free forever · No card required · 12,000+ learners</p>
+                    <p className="num mt-4 text-[13px] text-faint">Free forever · No card required</p>
                 </div>
 
                 {/* Product shot */}
